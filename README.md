@@ -18,7 +18,6 @@
 ## התקנה
 
 
-
 ```bash
 git clone https://github.com/idanedri27/esn-todo.git
 cd esn-todo
