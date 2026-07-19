@@ -13,26 +13,45 @@
 
 - PHP 8.3 ומעלה
 - Composer
-- SQLite
+- MySQL 8
 
 ## התקנה
 
+
+
 ```bash
+git clone https://github.com/idanedri27/esn-todo.git
+cd esn-todo
 composer install
 cp .env.example .env
 php artisan key:generate
-touch database/database.sqlite
+```
+
+יוצרים מסד נתונים ריק:
+
+```sql
+CREATE DATABASE esn_todo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+ומעדכנים ב-`.env` את פרטי החיבור:
+
+```
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=esn_todo
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+ואז:
+
+```bash
 php artisan migrate
 php artisan serve
 ```
 
 האפליקציה עולה ב-http://127.0.0.1:8000
-
-בדיקות:
-
-```bash
-php artisan test
-```
 
 ## נקודות קצה
 
@@ -69,7 +88,7 @@ php artisan test
 
 ## טכנולוגיות
 
-Laravel 13 עם Eloquent ו-Form Requests בצד השרת, Bootstrap 5.3 RTL עם jQuery בצד הלקוח, ו-SQLite כמסד נתונים.
+Laravel 13 עם Eloquent ו-Form Requests בצד השרת, Bootstrap 5.3 RTL עם jQuery בצד הלקוח, ו-MySQL כמסד נתונים.
 
 ## הערות מימוש
 
